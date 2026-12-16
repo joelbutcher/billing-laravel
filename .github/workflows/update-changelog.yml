@@ -1,0 +1,90 @@
+name: Update changelog
+
+# Publishing a GitHub release or pre-release (such as a beta) writes its
+# notes to the top of CHANGELOG.md and commits the result to main, the same way
+# Laravel's packages do. The release body is therefore the one place release notes are written: never edit a
+# released section of the changelog by hand.
+#
+# A release whose version already has a heading is skipped, so re-publishing a
+# release, or one whose section was written by hand, never duplicates it.
+#
+# Runs are queued one at a time so two pushes to main never race. GitHub keeps
+# only one *pending* run per group, though: publish three releases while a run
+# is active and the middle one's run is cancelled. To backfill it, run this
+# workflow by hand with that tag (Actions → Update changelog → Run workflow).
+
+on:
+  release:
+    types: [released, prereleased]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of a published release whose notes are missing from CHANGELOG.md
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-changelog
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Append release notes
+    runs-on: ubuntu-latest
+    steps:
+      # The main ruleset requires a pull request and passing checks, and on a
+      # personal repository GitHub Actions cannot be exempted from it. Deploy
+      # keys can: checking out with the repository's write deploy key makes the
+      # commit step below push over SSH as that key, which the ruleset lets through.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          ssh-key: ${{ secrets.CHANGELOG_DEPLOY_KEY }}
+
+      - name: Resolve the release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          EVENT_BODY: ${{ github.event.release.body }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$EVENT_TAG" ]; then
+            tag="$EVENT_TAG"
+            body="$EVENT_BODY"
+          else
+            tag="$INPUT_TAG"
+            body="$(gh release view "$tag" --json body --jq .body)"
+          fi
+
+          delimiter="notes_$(openssl rand -hex 16)"
+          {
+            echo "tag=$tag"
+            echo "body<<$delimiter"
+            echo "$body"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+
+          # Compared as literal text, so a tag such as v1.0.0+build.1 is not
+          # read as a pattern. Matches both `## [v1.0.0](…)` and `## v1.0.0 - …`.
+          if awk -v t="$tag" 'index($0, "## [" t "]") == 1 || index($0, "## " t " ") == 1 { found = 1 } END { exit !found }' CHANGELOG.md; then
+            echo "CHANGELOG.md already has a section for $tag; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Add the release notes to CHANGELOG.md
+        if: steps.release.outputs.skip != 'true'
+        uses: stefanzweifel/changelog-updater-action@c3660f6019ba507bbd3328a01f623b2b3f7f46ba # v1.13.4
+        with:
+          latest-version: ${{ steps.release.outputs.tag }}
+          release-notes: ${{ steps.release.outputs.body }}
+
+      - name: Commit CHANGELOG.md
+        if: steps.release.outputs.skip != 'true'
+        uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403 # v5.2.0
+        with:
+          branch: main
+          commit_message: Update CHANGELOG for ${{ steps.release.outputs.tag }}
+          file_pattern: CHANGELOG.md

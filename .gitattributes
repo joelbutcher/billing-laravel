@@ -1,0 +1,9 @@
+# Exclude development-only files from distribution archives. A consumer's install
+# carries src/, config/, database/, routes/, composer.json, README.md, CHANGELOG.md and LICENSE.
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/composer.lock export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore
+/tests export-ignore
