@@ -10,9 +10,9 @@ betas, and every break is listed here with an upgrade note. From `v1.0.0` the pa
 Each release's notes are written once, in its GitHub release, and added here automatically when the
 release is published.
 
-## [Unreleased](https://github.com/joelbutcher/billing-laravel/compare/v0.1.0...HEAD)
+## [Unreleased](https://github.com/joelbutcher/billing-laravel/compare/v0.1.0...main)
 
-## [v0.1.0](https://github.com/joelbutcher/billing-laravel/compare/v0.1.0...v0.1.0) - 2026-12-16
+## v0.1.0 - 2026-12-16
 
 The first public beta of `joelbutcher/billing-laravel`: the Laravel adapter for `joelbutcher/billing`.
 
