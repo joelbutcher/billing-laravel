@@ -1,4 +1,9 @@
-# billing-laravel
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="art/logo-dark.svg">
+    <img src="art/logo-light.svg" alt="Billing Laravel" height="64">
+  </picture>
+</h1>
 
 The Laravel adapter for [`joelbutcher/billing`](https://github.com/joelbutcher/billing-php).
 The core decides; this package gives a Laravel application durable, tenant-aware implementations of
