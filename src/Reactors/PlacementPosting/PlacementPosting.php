@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace JoelButcher\Billing\Laravel\Reactors\PlacementPosting;
 
 use EventSauce\EventSourcing\Message;
-use JoelButcher\Billing\Contracts\Ledger\JournalEntry;
 use JoelButcher\Billing\Contracts\Ledger\Transaction;
 use JoelButcher\Billing\Contracts\Ordering\OrderId;
 use JoelButcher\Billing\Core\Ordering\Event\OrderPlaced;
+use JoelButcher\Ledger\Contracts\JournalEntry;
 use Superscript\Monads\Option\Option;
 
 /**

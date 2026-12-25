@@ -13,7 +13,7 @@ deadlines, idempotency, read models and webhook ingestion.
 ## Installing
 
 ```bash
-composer require joelbutcher/billing-laravel:^0.1
+composer require joelbutcher/billing-laravel:^0.2
 ```
 
 It needs PHP 8.4 or 8.5 and Laravel 13. Each `0.N` release of this package works with

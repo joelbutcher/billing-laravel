@@ -7,11 +7,11 @@ namespace JoelButcher\Billing\Laravel\Tests\Feature\EndToEnd;
 use Brick\Money\Money;
 use EventSauce\EventSourcing\Serialization\MessageSerializer;
 use Illuminate\Support\Facades\DB;
-use JoelButcher\Billing\Contracts\Ledger\TransactionId;
 use JoelButcher\Billing\Contracts\Ports\Gateway\RefundReason;
 use JoelButcher\Billing\Core\Financing\Command\RecordAdvanceClawback;
 use JoelButcher\Billing\Laravel\Delivery\BillingMessageConsumer;
 use JoelButcher\Billing\Laravel\Gateways\Checkout\RefundPayment;
+use JoelButcher\Ledger\Contracts\TransactionId;
 
 /**
  * Probes at-least-once delivery: after real flows run to rest, every message ever relayed is

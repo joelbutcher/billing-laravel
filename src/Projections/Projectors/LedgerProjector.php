@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace JoelButcher\Billing\Laravel\Projections\Projectors;
 
 use EventSauce\EventSourcing\Message;
-use JoelButcher\Billing\Contracts\Ledger\JournalLine;
-use JoelButcher\Billing\Core\Ledger\Events\JournalEntryPosted;
 use JoelButcher\Billing\Laravel\Context\TenantContext;
 use JoelButcher\Billing\Laravel\Projections\Messages;
 use JoelButcher\Billing\Laravel\Projections\Models\BillingLedgerEntry;
 use JoelButcher\Billing\Laravel\Projections\Models\BillingLedgerLine;
 use JoelButcher\Billing\Laravel\Projections\Projector;
 use JoelButcher\Billing\Laravel\Projections\Values;
+use JoelButcher\Ledger\Contracts\JournalLine;
+use JoelButcher\Ledger\Core\Events\JournalEntryPosted;
 use Psl\Vec;
 
 /**

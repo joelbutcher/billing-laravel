@@ -10,7 +10,6 @@ use JoelButcher\Billing\Contracts\Financing\LenderStatementFacts;
 use JoelButcher\Billing\Contracts\Financing\LenderStatementId;
 use JoelButcher\Billing\Contracts\Financing\LenderStatementLine;
 use JoelButcher\Billing\Contracts\Financing\LenderStatementReport;
-use JoelButcher\Billing\Contracts\Ledger\TransactionId;
 use JoelButcher\Billing\Contracts\Ordering\OrderId;
 use JoelButcher\Billing\Contracts\Shared\Provider;
 use JoelButcher\Billing\Core\Financing\Command\EndLenderAdvanceEarly;
@@ -21,6 +20,7 @@ use JoelButcher\Billing\Core\Financing\Command\RecordCommissionClawback;
 use JoelButcher\Billing\Core\Financing\Command\RecordLenderCommission;
 use JoelButcher\Billing\Core\Financing\Command\RefundAdvanceToLender;
 use JoelButcher\Billing\Laravel\Exceptions\MisaddressedCommand;
+use JoelButcher\Ledger\Contracts\TransactionId;
 use Psl\Collection\Vector;
 
 final class LenderHandlersTest extends CommandTestCase

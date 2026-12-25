@@ -6,12 +6,12 @@ namespace JoelButcher\Billing\Laravel\Reactors\PlacementPosting;
 
 use EventSauce\EventSourcing\Message;
 use JoelButcher\Billing\Contracts\Ledger\ChartOfAccounts;
-use JoelButcher\Billing\Contracts\Ledger\JournalSource;
 use JoelButcher\Billing\Contracts\Ledger\PlacementPolicy;
 use JoelButcher\Billing\Contracts\Ledger\Transaction;
 use JoelButcher\Billing\Contracts\Ordering\OrderId;
 use JoelButcher\Billing\Core\Ordering\Event\OrderPlaced;
 use JoelButcher\Billing\Laravel\Projections\Messages;
+use JoelButcher\Ledger\Contracts\JournalSource;
 use Superscript\Monads\Option\Option;
 
 use function Superscript\Monads\Option\None;

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace JoelButcher\Billing\Laravel\Exceptions;
 
-use JoelButcher\Billing\Contracts\Ledger\ClosedAccountingPeriod;
-use JoelButcher\Billing\Contracts\Ledger\JournalSource;
+use JoelButcher\Ledger\Contracts\ClosedAccountingPeriod;
+use JoelButcher\Ledger\Contracts\JournalSource;
 use RuntimeException;
 
 /**

@@ -6,7 +6,6 @@ namespace JoelButcher\Billing\Laravel\Tests\Feature\Projections;
 
 use Brick\DateTime\Instant;
 use Brick\Money\Money;
-use JoelButcher\Billing\Contracts\Ledger\TransactionId;
 use JoelButcher\Billing\Contracts\Ordering\LineId;
 use JoelButcher\Billing\Contracts\Ordering\OrderId;
 use JoelButcher\Billing\Contracts\Payments\MethodFamily;
@@ -25,6 +24,7 @@ use JoelButcher\Billing\Core\Payments\Command\InitiatePayment;
 use JoelButcher\Billing\Core\Refunds\Command\RequestRefund;
 use JoelButcher\Billing\Infra\Payments\Payment;
 use JoelButcher\Billing\Infra\Refunds\Refund;
+use JoelButcher\Ledger\Contracts\TransactionId;
 use Superscript\Monads\Option\None;
 use Superscript\Monads\Option\Option;
 use Superscript\Monads\Option\Some;
