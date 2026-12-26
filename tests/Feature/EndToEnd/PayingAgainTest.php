@@ -6,7 +6,6 @@ namespace JoelButcher\Billing\Laravel\Tests\Feature\EndToEnd;
 
 use Brick\Money\Money;
 use JoelButcher\Billing\Contracts\Allocation\FundingSourceRef;
-use JoelButcher\Billing\Contracts\Ledger\TransactionId;
 use JoelButcher\Billing\Contracts\Ordering\OrderState;
 use JoelButcher\Billing\Contracts\Payments\PaymentState;
 use JoelButcher\Billing\Core\Allocation\Event\AllocationRecorded;
@@ -14,6 +13,7 @@ use JoelButcher\Billing\Core\Financing\Command\RecordAdvanceClawback;
 use JoelButcher\Billing\Laravel\Gateways\WebhookOutcome;
 use JoelButcher\Billing\Laravel\Projections\Models\BillingOrder;
 use JoelButcher\Billing\Laravel\Projections\Models\BillingPayment;
+use JoelButcher\Ledger\Contracts\TransactionId;
 
 /**
  * A paid order that loses its funding is paid again by the customer's next card payment: the

@@ -12,8 +12,8 @@ use JoelButcher\Billing\Contracts\Allocation\FundingSourceRef;
 use JoelButcher\Billing\Contracts\Allocation\ObligationRef;
 use JoelButcher\Billing\Contracts\Financing\EndingReason;
 use JoelButcher\Billing\Contracts\Shared\ExternalRef;
-use JoelButcher\Billing\Contracts\Shared\Identifier;
 use JoelButcher\Billing\Laravel\Exceptions\MalformedProcessState;
+use JoelButcher\Ledger\Contracts\Shared\Identifier;
 use Superscript\Monads\Option\Option;
 
 /**

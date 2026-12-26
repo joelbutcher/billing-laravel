@@ -9,9 +9,9 @@ use EventSauce\EventSourcing\EventSourcedAggregateRootRepository;
 use EventSauce\EventSourcing\MessageDecorator;
 use EventSauce\EventSourcing\MessageDispatcher;
 use EventSauce\EventSourcing\MessageRepository;
-use JoelButcher\Billing\Contracts\Ledger\LedgerAggregateRoot;
-use JoelButcher\Billing\Contracts\Ledger\LedgerRepository;
-use JoelButcher\Billing\Infra\Ledger\Ledger;
+use JoelButcher\Ledger\Contracts\LedgerAggregateRoot;
+use JoelButcher\Ledger\Contracts\LedgerRepository;
+use JoelButcher\Ledger\Infra\Ledger;
 
 /**
  * Stores ledger streams in the billing event store. Resolve it as LedgerRepository.

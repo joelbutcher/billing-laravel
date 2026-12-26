@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace JoelButcher\Billing\Laravel\Tests\Feature\Commands;
 
-use JoelButcher\Billing\Contracts\Ledger\Provenance;
 use JoelButcher\Billing\Contracts\Ledger\ProvenanceType;
 use JoelButcher\Billing\Contracts\Ledger\Transaction;
-use JoelButcher\Billing\Contracts\Ledger\TransactionId;
 use JoelButcher\Billing\Contracts\Ledger\TransactionTypes\Charge;
 use JoelButcher\Billing\Contracts\Settlement\ReconciliationFacts;
 use JoelButcher\Billing\Contracts\Settlement\SettlementId;
@@ -16,6 +14,8 @@ use JoelButcher\Billing\Contracts\Settlement\SettlementLineType;
 use JoelButcher\Billing\Contracts\Settlement\SettlementReport;
 use JoelButcher\Billing\Contracts\Shared\Provider;
 use JoelButcher\Billing\Core\Settlement\Command\IngestSettlementReport;
+use JoelButcher\Ledger\Contracts\Provenance;
+use JoelButcher\Ledger\Contracts\TransactionId;
 
 final class SettlementHandlerTest extends CommandTestCase
 {

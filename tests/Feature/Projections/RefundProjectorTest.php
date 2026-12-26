@@ -6,7 +6,6 @@ namespace JoelButcher\Billing\Laravel\Tests\Feature\Projections;
 
 use Brick\DateTime\Instant;
 use Brick\Money\Money;
-use JoelButcher\Billing\Contracts\Ledger\TransactionId;
 use JoelButcher\Billing\Contracts\Ordering\LineId;
 use JoelButcher\Billing\Contracts\Payments\PaymentId;
 use JoelButcher\Billing\Contracts\Ports\Gateway\GatewayError;
@@ -21,6 +20,7 @@ use JoelButcher\Billing\Laravel\Exceptions\UnprojectedPayment;
 use JoelButcher\Billing\Laravel\Projections\Models\BillingRefund;
 use JoelButcher\Billing\Laravel\Projections\Projectors\RefundProjector;
 use JoelButcher\Billing\Laravel\Projections\Values;
+use JoelButcher\Ledger\Contracts\TransactionId;
 use Superscript\Monads\Option\None;
 use Superscript\Monads\Option\Some;
 

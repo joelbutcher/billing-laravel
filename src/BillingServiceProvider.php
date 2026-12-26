@@ -34,7 +34,6 @@ use JoelButcher\Billing\Contracts\Ledger\AgencyChart;
 use JoelButcher\Billing\Contracts\Ledger\AgencyPlacementRepository;
 use JoelButcher\Billing\Contracts\Ledger\ChartOfAccounts;
 use JoelButcher\Billing\Contracts\Ledger\HoldingBasisRouting;
-use JoelButcher\Billing\Contracts\Ledger\LedgerRepository;
 use JoelButcher\Billing\Contracts\Ledger\PlacementPolicy;
 use JoelButcher\Billing\Contracts\Ledger\PrincipalTermsRepository;
 use JoelButcher\Billing\Contracts\Ordering\OrderRepository;
@@ -151,6 +150,7 @@ use JoelButcher\Billing\Laravel\Reactors\PlacementPosting\PolicyPlacementPosting
 use JoelButcher\Billing\Laravel\Reactors\PostToLedger;
 use JoelButcher\Billing\Laravel\Reactors\Reactor;
 use JoelButcher\Billing\Laravel\Reactors\ReactorRunner;
+use JoelButcher\Ledger\Contracts\LedgerRepository;
 use LogicException;
 use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;

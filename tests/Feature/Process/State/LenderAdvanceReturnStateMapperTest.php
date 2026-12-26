@@ -7,9 +7,9 @@ namespace JoelButcher\Billing\Laravel\Tests\Feature\Process\State;
 use JoelButcher\Billing\Contracts\Financing\AdvanceReturnKind;
 use JoelButcher\Billing\Contracts\Financing\EndingReason;
 use JoelButcher\Billing\Contracts\Financing\LenderAdvanceId;
-use JoelButcher\Billing\Contracts\Ledger\TransactionId;
 use JoelButcher\Billing\Contracts\Process\LenderAdvanceReturnState;
 use JoelButcher\Billing\Contracts\Process\LenderAdvanceState;
+use JoelButcher\Ledger\Contracts\TransactionId;
 use Superscript\Monads\Option\Some;
 
 final class LenderAdvanceReturnStateMapperTest extends MapperTestCase

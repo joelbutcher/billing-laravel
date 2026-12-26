@@ -7,9 +7,9 @@ namespace JoelButcher\Billing\Laravel\Process\State;
 use JoelButcher\Billing\Contracts\Financing\AdvanceReturnKind;
 use JoelButcher\Billing\Contracts\Financing\EndingReason;
 use JoelButcher\Billing\Contracts\Financing\LenderAdvanceId;
-use JoelButcher\Billing\Contracts\Ledger\TransactionId;
 use JoelButcher\Billing\Contracts\Process\LenderAdvanceState;
 use JoelButcher\Billing\Laravel\Exceptions\NoStateMapper;
+use JoelButcher\Ledger\Contracts\TransactionId;
 
 /**
  * Stores what a lender-advance saga keeps about the one money fact it moves: an advance, or one

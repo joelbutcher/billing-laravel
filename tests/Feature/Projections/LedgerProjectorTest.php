@@ -6,16 +6,16 @@ namespace JoelButcher\Billing\Laravel\Tests\Feature\Projections;
 
 use Brick\DateTime\Instant;
 use Brick\Money\Money;
-use JoelButcher\Billing\Contracts\Ledger\AccountReference;
-use JoelButcher\Billing\Contracts\Ledger\AccountType;
-use JoelButcher\Billing\Contracts\Ledger\JournalEntry;
-use JoelButcher\Billing\Contracts\Ledger\JournalLine;
-use JoelButcher\Billing\Contracts\Ledger\JournalSource;
-use JoelButcher\Billing\Contracts\Ledger\LedgerId;
-use JoelButcher\Billing\Contracts\Ledger\LedgerRepository;
-use JoelButcher\Billing\Infra\Ledger\Ledger;
 use JoelButcher\Billing\Laravel\Projections\Models\BillingLedgerEntry;
 use JoelButcher\Billing\Laravel\Projections\Models\BillingLedgerLine;
+use JoelButcher\Ledger\Contracts\AccountReference;
+use JoelButcher\Ledger\Contracts\AccountType;
+use JoelButcher\Ledger\Contracts\JournalEntry;
+use JoelButcher\Ledger\Contracts\JournalLine;
+use JoelButcher\Ledger\Contracts\JournalSource;
+use JoelButcher\Ledger\Contracts\LedgerId;
+use JoelButcher\Ledger\Contracts\LedgerRepository;
+use JoelButcher\Ledger\Infra\Ledger;
 use Psl\Collection\Vector;
 
 final class LedgerProjectorTest extends ProjectionTestCase

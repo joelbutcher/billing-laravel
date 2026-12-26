@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "25bc05d3b18068c71c75d45ff540d60f",
+    "content-hash": "1c0e28f214969fca18fc7be57850df39",
     "packages": [
         {
             "name": "brick/date-time",
@@ -1793,24 +1793,25 @@
         },
         {
             "name": "joelbutcher/billing",
-            "version": "v0.1.0",
+            "version": "v0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/joelbutcher/billing-php.git",
-                "reference": "a41cd13a55b7137da7e439e88f8b7a5822969155"
+                "reference": "5c45902633f900dd1f617edb6bc87bb1acda2175"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/joelbutcher/billing-php/zipball/a41cd13a55b7137da7e439e88f8b7a5822969155",
-                "reference": "a41cd13a55b7137da7e439e88f8b7a5822969155",
+                "url": "https://api.github.com/repos/joelbutcher/billing-php/zipball/5c45902633f900dd1f617edb6bc87bb1acda2175",
+                "reference": "5c45902633f900dd1f617edb6bc87bb1acda2175",
                 "shasum": ""
             },
             "require": {
                 "brick/date-time": "^0.8",
                 "brick/math": "^0.14.4",
-                "brick/money": "^0.11.2",
+                "brick/money": "^0.10.3 || ^0.11.2",
                 "eventsauce/eventsauce": "^3.9",
                 "gosuperscript/monads": "^1.3",
+                "joelbutcher/ledger": "^0.1",
                 "php": "~8.4.0 || ~8.5.0",
                 "php-standard-library/php-standard-library": "^6.0",
                 "psr/clock": "^1.0",
@@ -1835,6 +1836,9 @@
             },
             "type": "library",
             "autoload": {
+                "files": [
+                    "bootstrap/ledger.php"
+                ],
                 "psr-4": {
                     "JoelButcher\\Billing\\": "src/"
                 }
@@ -1843,13 +1847,81 @@
             "license": [
                 "MIT"
             ],
-            "description": "Framework-agnostic, event-sourced billing and payment orchestration core (a Laravel adapter is planned as a separate package, joelbutcher/billing-laravel).",
+            "description": "Framework-agnostic, event-sourced billing and payment orchestration core.",
             "support": {
                 "issues": "https://github.com/joelbutcher/billing-php/issues",
-                "source": "https://github.com/joelbutcher/billing-php/tree/v0.1.0"
+                "source": "https://github.com/joelbutcher/billing-php/tree/v0.2.0"
             },
-            "time": "2026-12-14T16:47:57+00:00",
-            "published-time": "2026-12-14T16:52:00+00:00"
+            "time": "2026-12-25T22:36:37+00:00",
+            "published-time": "2026-12-25T22:41:57+00:00"
+        },
+        {
+            "name": "joelbutcher/ledger",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/joelbutcher/ledger-php.git",
+                "reference": "871697671a1ae626eb2f8042112f73ce119f0c2c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/joelbutcher/ledger-php/zipball/871697671a1ae626eb2f8042112f73ce119f0c2c",
+                "reference": "871697671a1ae626eb2f8042112f73ce119f0c2c",
+                "shasum": ""
+            },
+            "require": {
+                "brick/date-time": "^0.8",
+                "brick/math": "^0.14.4",
+                "brick/money": "^0.10.3 || ^0.11.2",
+                "eventsauce/eventsauce": "^3.9",
+                "gosuperscript/monads": "^1.3",
+                "php": "~8.4.0 || ~8.5.0 || ~8.6.0",
+                "php-standard-library/php-standard-library": "^6.0"
+            },
+            "require-dev": {
+                "behat/behat": "^3.29",
+                "carthage-software/mago": "~1.66.0",
+                "eventsauce/clock": "^1.2.2",
+                "eventsauce/object-hydrator": "^1.7",
+                "gosuperscript/phpunit-coverage": "^1.0.1",
+                "infection/infection": "^0.32.5",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.1.13",
+                "phpunit/phpunit": "^12.0"
+            },
+            "suggest": {
+                "phpunit/phpunit": "Needed to use JoelButcher\\Ledger\\Testing."
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "JoelButcher\\Ledger\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Joel Butcher"
+                }
+            ],
+            "description": "Framework-agnostic, event-sourced double-entry ledger.",
+            "homepage": "https://github.com/joelbutcher/ledger-php",
+            "keywords": [
+                "Accounting",
+                "EventSauce",
+                "double-entry",
+                "event-sourcing",
+                "ledger"
+            ],
+            "support": {
+                "issues": "https://github.com/joelbutcher/ledger-php/issues",
+                "source": "https://github.com/joelbutcher/ledger-php"
+            },
+            "time": "2026-12-25T22:13:39+00:00",
+            "published-time": "2026-12-25T22:15:17+00:00"
         },
         {
             "name": "laravel/framework",

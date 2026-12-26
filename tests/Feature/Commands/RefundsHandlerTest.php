@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace JoelButcher\Billing\Laravel\Tests\Feature\Commands;
 
 use Illuminate\Support\Facades\DB;
-use JoelButcher\Billing\Contracts\Ledger\TransactionId;
 use JoelButcher\Billing\Contracts\Payments\PaymentId;
 use JoelButcher\Billing\Contracts\Ports\Gateway\GatewayAck;
 use JoelButcher\Billing\Contracts\Ports\Gateway\GatewayError;
@@ -22,6 +21,7 @@ use JoelButcher\Billing\Core\Refunds\Command\ReverseRefund;
 use JoelButcher\Billing\Core\Refunds\Command\SubmitRefund;
 use JoelButcher\Billing\Core\Refunds\Command\SucceedRefund;
 use JoelButcher\Billing\Core\Refunds\Command\SucceedRefundFromGateway;
+use JoelButcher\Ledger\Contracts\TransactionId;
 use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
 use Superscript\Monads\Option\None;

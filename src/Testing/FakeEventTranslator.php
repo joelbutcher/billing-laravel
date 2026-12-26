@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace JoelButcher\Billing\Laravel\Testing;
 
 use Brick\Money\Money;
-use JoelButcher\Billing\Contracts\Ledger\TransactionId;
 use JoelButcher\Billing\Contracts\Payments\DisputeOutcome;
 use JoelButcher\Billing\Contracts\Payments\PaymentId;
 use JoelButcher\Billing\Contracts\Ports\Gateway\GatewayError;
@@ -25,6 +24,7 @@ use JoelButcher\Billing\Core\Refunds\Command\SucceedRefund;
 use JoelButcher\Billing\Laravel\Exceptions\MalformedWebhookPayload;
 use JoelButcher\Billing\Laravel\Exceptions\UnknownGatewayReference;
 use JoelButcher\Billing\Laravel\Projections\GatewayReferences;
+use JoelButcher\Ledger\Contracts\TransactionId;
 use Superscript\Monads\Option\Some;
 
 /**

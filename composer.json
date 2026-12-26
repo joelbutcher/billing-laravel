@@ -5,7 +5,7 @@
     "license": "MIT",
     "require": {
         "php": "~8.4.0 || ~8.5.0",
-        "joelbutcher/billing": "^0.1",
+        "joelbutcher/billing": "^0.2",
         "brick/date-time": "^0.8",
         "eventsauce/eventsauce": "^3.9",
         "eventsauce/message-outbox": "^1.3",

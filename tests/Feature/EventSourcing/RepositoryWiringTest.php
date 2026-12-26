@@ -15,7 +15,6 @@ use JoelButcher\Billing\Contracts\CustomerBalance\CustomerBalanceRepository;
 use JoelButcher\Billing\Contracts\Financing\LenderAdvanceRepository;
 use JoelButcher\Billing\Contracts\Financing\LenderStatementRepository;
 use JoelButcher\Billing\Contracts\Ledger\AgencyPlacementRepository;
-use JoelButcher\Billing\Contracts\Ledger\LedgerRepository;
 use JoelButcher\Billing\Contracts\Ledger\PrincipalTermsRepository;
 use JoelButcher\Billing\Contracts\Ordering\OrderId;
 use JoelButcher\Billing\Contracts\Ordering\OrderOrigin;
@@ -32,6 +31,7 @@ use JoelButcher\Billing\Infra\Ordering\Order;
 use JoelButcher\Billing\Laravel\Context\CorrelationContext;
 use JoelButcher\Billing\Laravel\Context\TenantContext;
 use JoelButcher\Billing\Laravel\Tests\TestCase;
+use JoelButcher\Ledger\Contracts\LedgerRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class RepositoryWiringTest extends TestCase

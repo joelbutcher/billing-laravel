@@ -7,7 +7,6 @@ namespace JoelButcher\Billing\Laravel\Tests\Feature\EndToEnd;
 use Brick\Money\Money;
 use JoelButcher\Billing\Contracts\Financing\EndingReason;
 use JoelButcher\Billing\Contracts\Financing\LenderAdvanceId;
-use JoelButcher\Billing\Contracts\Ledger\TransactionId;
 use JoelButcher\Billing\Contracts\Ordering\OrderId;
 use JoelButcher\Billing\Contracts\Ordering\OrderState;
 use JoelButcher\Billing\Core\Financing\Command\EndLenderAdvanceEarly;
@@ -22,6 +21,7 @@ use JoelButcher\Billing\Laravel\Projections\Models\BillingLedgerEntry;
 use JoelButcher\Billing\Laravel\Projections\Models\BillingLenderAdvance;
 use JoelButcher\Billing\Laravel\Projections\Models\BillingOrder;
 use JoelButcher\Billing\Laravel\Reactors\SplitsEarlyEndings;
+use JoelButcher\Ledger\Contracts\TransactionId;
 
 /**
  * A lender pays for orders, and later takes money back, as an application tells the core about it.

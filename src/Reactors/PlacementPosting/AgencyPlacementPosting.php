@@ -12,8 +12,6 @@ use JoelButcher\Billing\Contracts\Ledger\AgencyPlacementId;
 use JoelButcher\Billing\Contracts\Ledger\AgencyPlacementRepository;
 use JoelButcher\Billing\Contracts\Ledger\AgencyReversalOutcome;
 use JoelButcher\Billing\Contracts\Ledger\AgencyReversalRejection;
-use JoelButcher\Billing\Contracts\Ledger\JournalEntry;
-use JoelButcher\Billing\Contracts\Ledger\JournalSource;
 use JoelButcher\Billing\Contracts\Ledger\PrincipalTermsId;
 use JoelButcher\Billing\Contracts\Ledger\PrincipalTermsRepository;
 use JoelButcher\Billing\Contracts\Ledger\Transaction;
@@ -24,6 +22,8 @@ use JoelButcher\Billing\Infra\Ledger\AgencyPlacement;
 use JoelButcher\Billing\Laravel\Exceptions\AgencyReversalRefused;
 use JoelButcher\Billing\Laravel\Exceptions\MismatchedAgencyComponents;
 use JoelButcher\Billing\Laravel\Projections\Messages;
+use JoelButcher\Ledger\Contracts\JournalEntry;
+use JoelButcher\Ledger\Contracts\JournalSource;
 use Superscript\Monads\Option\Option;
 use Superscript\Monads\Result\Result;
 
