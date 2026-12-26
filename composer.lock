@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f68629b7dda83a80ed45b9d063466a19",
+    "content-hash": "1c0e28f214969fca18fc7be57850df39",
     "packages": [
         {
             "name": "brick/date-time",
